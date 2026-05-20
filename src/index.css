@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400..800&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* ── Figma Design Tokens ── */
+  --bg-main: #2b2a29;
+  --bg-dark: #1e1e1e;
+  --bg-card: #363534;
+  --bg-cell: #474746;
+  --bg-input: #373737;
+
+  /* Gold / Orange accent */
+  --accent-gold: #ae7933;
+  --accent-gold-border: #ff9204;
+  --accent-gold-selected: #684518;
+
+  /* Blue accent */
+  --accent-blue: #3555a6;
+  --accent-blue-border: #5585ff;
+
+  /* Red accent */
+  --accent-red: #a53535;
+  --accent-red-border: #d43636;
+
+  /* Text */
+  --text-primary: #d9d9d9;
+  --text-muted: #b1aeaa;
+  --text-dim: rgba(255, 255, 255, 0.25);
+  --text-dark: rgba(30, 30, 30, 0.75);
+
+  /* Borders */
+  --border-subtle: rgba(177, 174, 170, 0.5);
+  --border-faint: rgba(87, 87, 87, 0.5);
+  --border-white: rgba(255, 255, 255, 0.25);
+
+  font-family: 'TASA Orbiter', 'Time New Romans', 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background-color: var(--bg-main); }
+#root { width: 100%; height: 100vh; display: flex; flex-direction: column; }
+p, h1, h2, h3, h4, h5, h6 { margin: 0; }
+button { cursor: pointer; font-family: inherit; }
+input, textarea { font-family: inherit; }
+
+/* ── Banner dotted grid ── */
+.dotted-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* ── Shared Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.badge-gray {
+  background: #d9d9d9;
+  color: var(--text-dark);
+}
+
+.badge-dark {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-faint);
+  color: var(--text-dim);
+}
+
+.badge-gold {
+  background: var(--accent-gold);
+  border: 0.5px solid var(--accent-gold-border);
+  color: white;
+}
+
+/* ── Shared Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 0.8;
+  border: 0.5px solid transparent;
+  transition: filter 0.15s, opacity 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn:hover { filter: brightness(1.15); }
+.btn:active { opacity: 0.85; }
+
+.btn-gold {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold-border);
+  color: white;
+}
+
+.btn-blue {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue-border);
+  color: white;
+}
+
+.btn-red {
+  background: var(--accent-red);
+  border-color: var(--accent-red-border);
+  color: white;
+}
+
+.btn-blue-pill {
+  background: var(--accent-blue);
+  border: 0.5px solid var(--accent-blue-border);
+  color: white;
+  border-radius: 15px;
+  padding: 5px 19px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  transition: filter 0.15s;
+}
+
+.btn-blue-pill:hover { filter: brightness(1.1); }
