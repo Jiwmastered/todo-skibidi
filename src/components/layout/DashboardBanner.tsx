@@ -11,7 +11,8 @@ interface DashboardBannerProps {
 export function DashboardBanner({ username, backendOnline, onLogout }: DashboardBannerProps) {
   return (
     <header className="dashboard-banner">
-      <div className="dotted-grid" />
+      {/* <div className="dotted-grid" /> */}
+      <div className='dotted-grid absolute inset-0 pointer-none w-screen h-full object-cover'/>
       <img className="banner-logo" src={LogoSvg} alt="PowerList" />
       <div className="banner-right">
         <div className="banner-status-group">

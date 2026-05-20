@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { type AuthMode, type AuthFormData } from '../../types';
+import EyeSvg from '../../assets/icons/Eye.svg';
 import EyeOffSvg from '../../assets/icons/Eye off.svg';
 import ArrowRightSvg from '../../assets/icons/Arrow right-circle.svg';
 
@@ -32,7 +33,7 @@ export function AuthForm({ mode, error, loading, onSubmit, onSwitchMode }: AuthF
   return (
     <div className="login-card">
       {/* Tab switcher */}
-      <div className="tab-group">
+      {/* <div className="tab-group">
         <button
           id="tab-login"
           className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
@@ -47,26 +48,28 @@ export function AuthForm({ mode, error, loading, onSubmit, onSwitchMode }: AuthF
         >
           REGISTER
         </button>
-      </div>
+      </div> */}
 
       {/* Header */}
       <div className="login-card-header">
-        <h1 className="login-card-title">
-          {mode === 'login' ? 'GET STARTED' : 'GET STARTED'}
+        <h1 className="login-card-title text-center leading-none">
+          {mode === 'login' ? 'WELCOME BACK' : 'GET STARTED'}
         </h1>
+        <h3 className='login-card-title text-center leading-none text-2xl' style={{fontSize:"1.5rem"}}>
+          {mode === 'login' ? 'START NOW!' : 'RIGHT AWAY!'}
+        </h3>
+          
       </div>
 
       {/* Error */}
       {error && <p className="login-error">{error}</p>}
 
       {/* Form */}
-      <form className="login-form" onSubmit={handleSubmit} noValidate>
+      <form className="login-form my-6" onSubmit={handleSubmit} noValidate>
         {mode === 'register' && (
-          <div className="form-group">
-            <label className="form-label" htmlFor="username">Username</label>
+          <div className="login-field-inline">
             <input
               id="username"
-              className="form-input"
               type="text"
               placeholder="your_username"
               value={username}
@@ -74,14 +77,13 @@ export function AuthForm({ mode, error, loading, onSubmit, onSwitchMode }: AuthF
               required
               autoComplete="username"
             />
+            <span className="form-field-badge">Username</span>
           </div>
         )}
 
-        <div className="form-group">
-          <label className="form-label" htmlFor="email">Email</label>
+        <div className="login-field-inline">
           <input
             id="email"
-            className="form-input"
             type="email"
             placeholder="you@example.com"
             value={email}
@@ -89,30 +91,28 @@ export function AuthForm({ mode, error, loading, onSubmit, onSwitchMode }: AuthF
             required
             autoComplete="email"
           />
+          <span className="form-field-badge">EMAIL</span>
         </div>
 
-        <div className="form-group">
-          <label className="form-label" htmlFor="password">Password</label>
-          <div className="form-input-wrapper">
-            <input
-              id="password"
-              className="form-input"
-              type={showPass ? 'text' : 'password'}
-              placeholder="••••••••"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-            />
-            <button
-              type="button"
-              className="password-toggle"
-              onClick={() => setShowPass(v => !v)}
-              aria-label={showPass ? 'Hide password' : 'Show password'}
-            >
-              <img src={EyeOffSvg} alt="" width={16} height={16} />
-            </button>
-          </div>
+        <div className="login-field-inline">
+          <input
+            id="password"
+            type={showPass ? 'text' : 'password'}
+            placeholder="••••••••"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+          />
+          <button
+            type="button"
+            className="password-toggle-inline"
+            onClick={() => setShowPass(v => !v)}
+            aria-label={showPass ? 'Hide password' : 'Show password'}
+          >
+            <img src={showPass ? EyeSvg : EyeOffSvg} alt="" width={16} height={16} />
+          </button>
+          <span className="form-field-badge">PASSWORD</span>
         </div>
 
         <button

@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:3000';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 // ── Token helpers ──────────────────────────────────────────────
 export const getToken = (): string | null => localStorage.getItem('token');
@@ -67,6 +67,12 @@ export const createList = (title: string) =>
   request<TodoList>('/api/todos', {
     method: 'POST',
     body: JSON.stringify({ title }),
+  });
+
+export const updateList = (id: string, data: Partial<TodoList>) =>
+  request<TodoList>(`/api/todos/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
   });
 
 export const deleteList = (id: string) =>

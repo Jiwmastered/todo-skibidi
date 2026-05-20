@@ -3,7 +3,6 @@ import { CheckBox, Spinner, Button } from '../ui';
 import EditSvg from '../../assets/icons/TableGroupMax-H-3/Edit.svg';
 import TrashSvg from '../../assets/icons/TableGroupMax-H-3/Trash.svg';
 import PlusSvg from '../../assets/icons/TableGroupMax-H-3/Plus.svg';
-import ChevronDownSvg from '../../assets/icons/TableGroupMax-H-3/Chevron down.svg';
 
 interface ItemsTableProps {
   items: TodoItem[];
@@ -187,7 +186,7 @@ export function ItemsTable({
                   >
                     {[5, 10, 20, 50].map(n => <option key={n} value={n}>{n}</option>)}
                   </select>
-                  <img src={ChevronDownSvg} alt="" width={10} style={{ opacity: 0.5 }} />
+                  {/* <img src={ChevronDownSvg} alt="" width={10} style={{ opacity: 0.5 }} /> */}
                   <span>Records/Page</span>
                 </div>
                 <div className="pagination-pages">

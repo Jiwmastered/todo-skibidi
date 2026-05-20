@@ -47,6 +47,7 @@ export function useDashboard() {
     selectedListId: lists.selectedListId,
     handleSelectList: lists.handleSelectList,
     handleCreateList: lists.handleCreateList,
+    handleUpdateList: lists.handleUpdateList,
     handleDeleteList: lists.handleDeleteList,
 
     // items

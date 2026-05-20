@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getLists, createList, deleteList, type TodoList, type TodoItem } from '../services/api';
+import { getLists, createList, updateList, deleteList, type TodoList, type TodoItem } from '../services/api';
 import { type PageMode } from '../types';
 
 export function useLists(setPageMode: (mode: PageMode) => void) {
@@ -41,8 +41,18 @@ export function useLists(setPageMode: (mode: PageMode) => void) {
     }
   };
 
-  const handleDeleteList = async (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleUpdateList = async (id: string, title: string) => {
+    if (!title?.trim()) return;
+    try {
+      const updatedList = await updateList(id, { title: title.trim() });
+      setLists(prev => prev.map(l => l._id === id ? { ...l, title: updatedList.title } : l));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleDeleteList = async (id: string, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
     if (!confirm('Delete this list?')) return;
     try {
       await deleteList(id);
@@ -75,6 +85,7 @@ export function useLists(setPageMode: (mode: PageMode) => void) {
     setSidebarCollapsed,
     handleSelectList,
     handleCreateList,
+    handleUpdateList,
     handleDeleteList,
     appendItemStub,
   };

@@ -48,6 +48,9 @@ export default function LoginPage() {
           onSwitchMode={setMode}
         />
       </main>
+      <footer className="dashboard-footer flex">
+          <img className='object-cover w-screen' src="/Footer.svg"  alt="" srcSet="" />
+      </footer>
     </div>
   );
 }

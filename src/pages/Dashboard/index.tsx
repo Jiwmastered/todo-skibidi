@@ -51,6 +51,8 @@ export default function DashboardPage() {
                 newItemText={dash.newItemText}
                 onNewItemTextChange={dash.setNewItemText}
                 onAddClick={() => dash.setPageMode('AddItem')}
+                onUpdateList={dash.handleUpdateList}
+                onDeleteList={dash.handleDeleteList}
               />
               <ItemsTable
                 items={dash.items}
@@ -102,9 +104,7 @@ export default function DashboardPage() {
         </main>
       </div>
 
-      <footer className="dashboard-footer">
-        <div className="footer-line" />
-      </footer>
+      
     </div>
   );
 }

@@ -60,8 +60,8 @@ input, textarea { font-family: inherit; }
 .dotted-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.2px, transparent 1px);
+  background-size: 10px 10px;
   pointer-events: none;
 }
 
@@ -148,3 +148,15 @@ input, textarea { font-family: inherit; }
 }
 
 .btn-blue-pill:hover { filter: brightness(1.1); }
+
+.field {
+  transition: border-color 0.3s ease;
+}
+
+.field:hover {
+  border-color: var(--accent-gold);
+}
+
+.field:focus-within {
+  border-color: var(--accent-gold);
+}

@@ -1,0 +1,14 @@
+<svg width="1440" height="127" viewBox="0 0 1440 127" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_57_800)">
+<ellipse cx="719.5" cy="66" rx="1021.5" ry="256" fill="url(#pattern0_57_800)"/>
+</g>
+<defs>
+<clipPath id="clip0_57_800">
+<rect width="1440" height="127" fill="white"/>
+</clipPath>
+<pattern id="pattern0_57_800" patternUnits="userSpaceOnUse" patternTransform="matrix(17.2872 0 0 17.2872 -302 -186.16)" preserveAspectRatio="none" viewBox="0 64 288.12 288.12" width="1" height="1">
+<g id="pattern0_57_800_inner">
+<circle cx="17" cy="81" r="17" fill="#D9D9D9"/>
+</g>
+</pattern></defs>
+</svg>
